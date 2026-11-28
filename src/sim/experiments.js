@@ -16,13 +16,16 @@ export function useSeed(seed) {
 }
 
 // a fresh trial: same cells as the seed gives, settled at rest. quiet lists
-// sensory pools whose spikes are kept from reaching the cord, as when an
-// experimenter cuts a muscle nerve to get a clean recording.
+// sensory pools whose nerve is cut close to their sense organs, as an
+// experimenter does for a clean recording: the endings' own spikes never
+// reach the cord, but a shock to the nerve still sends a volley.
 function start(settings, quiet = []) {
   const sim = createSim(defaultSeed !== null && settings.seed === undefined ? { ...settings, seed: defaultSeed } : settings);
   if (quiet.length) {
-    const arrives = sim.afferentArrives.bind(sim);
-    sim.afferentArrives = (P, i, t) => (quiet.includes(P.id) ? undefined : arrives(P, i, t));
+    const fired = sim.cellFired.bind(sim);
+    sim.cellFired = (P, i, t) => {
+      if (!quiet.includes(P.id)) fired(P, i, t);
+    };
   }
   sim.run(SETTLE);
   return sim;
@@ -168,15 +171,15 @@ export function kneeJerk(settings = {}, { strength = 3, ms = 450, trace = 40 } =
 }
 
 // One trial of the inhibition measurement, done as in the cat experiments:
-// a shock to the quadriceps nerve just strong enough to fire all its Ia
-// fibers but no motor axon, so the volley reaches the cord all at once. The
-// hamstrings' own spindle fibers are kept quiet: with only 12 fibers per
-// muscle, each of their resting spikes gives an EPSP of a few mV that would
-// hide an IPSP of one or two. Returns the mean potential of the quadriceps
-// motor neurons and each of the five smallest hamstring motor neurons, from
-// 5 ms before the shock.
+// the spindle nerves of both muscles are cut, and a shock to the quadriceps
+// nerve just strong enough to fire all its Ia fibers but no motor axon sends
+// one volley that reaches the cord all at once. With only 12 fibers per
+// muscle, each resting spindle spike would give an EPSP of a few mV and blur
+// an IPSP of one or two. Returns the mean potential of the quadriceps motor
+// neurons and each of the five smallest hamstring motor neurons, from 5 ms
+// before the shock.
 function volleyTrial(settings, ms = 20) {
-  const sim = start({ ...settings, scene: 'knee' }, ['L.IaH']);
+  const sim = start({ ...settings, scene: 'knee' }, ['L.IaQ', 'L.IaH']);
   const rec = record(sim);
   const P = sim.pools;
   const pre = 5;

@@ -51,9 +51,9 @@ All 28 checks pass with the default seed (the seed the page uses):
 | The leg kicks visibly | 6.0 ° of extension | 2 to 25 ° of extension | A normal knee jerk swings the lower leg forward by a few to about twenty degrees. |
 | Size principle: a weak tap fires the smallest motor neurons | 1.00 share among the smallest | 0.75 to 1 share among the smallest | Henneman (1957): motor neurons are recruited from small to large. |
 | **Reciprocal inhibition** | | | |
-| The antagonist IPSP comes one synapse after the EPSP | 1.18 ms later | 0.5 to 2 ms later | Disynaptic Ia inhibition starts about 0.8–1 ms after the monosynaptic EPSP (Eccles et al. 1956). Measured as there: a shock that fires the quadriceps Ia fibers but no motor axon, 12 trials. |
-| The IPSP is a few millivolts | 1.19 mV | 0.5 to 5 mV | Disynaptic reciprocal IPSPs in motor neurons: about 1–4 mV. |
-| Strychnine (glycine blocked) abolishes the IPSP | 0.05 of the normal IPSP | -1 to 0.3 of the normal IPSP | Strychnine blocks the glycine receptors of Ia inhibitory interneuron synapses. |
+| The antagonist IPSP comes one synapse after the EPSP | 1.23 ms later | 0.5 to 2 ms later | Disynaptic Ia inhibition starts about 0.8–1 ms after the monosynaptic EPSP (Eccles et al. 1956). Measured as there: spindle nerves cut, a shock that fires the quadriceps Ia fibers but no motor axon, 12 trials. |
+| The IPSP is a few millivolts | 1.15 mV | 0.5 to 5 mV | Disynaptic reciprocal IPSPs in motor neurons: about 1–4 mV. |
+| Strychnine (glycine blocked) abolishes the IPSP | 0.07 of the normal IPSP | -1 to 0.3 of the normal IPSP | Strychnine blocks the glycine receptors of Ia inhibitory interneuron synapses. |
 | **H-reflex and M-wave** | | | |
 | Weak shocks give an H-reflex before any M-wave | yes | yes | With 1 ms pulses the H-reflex appears at weaker shocks than the M-wave (Ia fibers have lower thresholds). |
 | Strong shocks make the H-reflex vanish (collision) | 0.04 of the largest H | 0 to 0.2 of the largest H | At supramaximal strength the antidromic motor spikes collide with the reflex spikes: only the M-wave (and F-waves) remain. |
@@ -76,7 +76,7 @@ All 28 checks pass with the default seed (the seed the page uses):
 
 ## Simplifications
 
-- **Few cells, big synapses.** A real quadriceps has hundreds of spindles and motor neurons; here each muscle has 12 Ia fibers and 20 motor neurons, so each Ia synapse is scaled up to give the motor neurons the same total drive. A single Ia fiber's EPSP is 2 to 4 mV instead of about 0.1 mV. One consequence: a resting spindle spike gives a bump of a few millivolts. The inhibition checks therefore keep the hamstrings' own spindle fibers quiet while they measure, as an experimenter would cut a nerve for a clean recording.
+- **Few cells, big synapses.** A real quadriceps has hundreds of spindles and motor neurons; here each muscle has 12 Ia fibers and 20 motor neurons, so each Ia synapse is scaled up to give the motor neurons the same total drive. A single Ia fiber's EPSP is 2 to 4 mV instead of about 0.1 mV. One consequence: a resting spindle spike gives a bump of a few millivolts. The inhibition checks therefore measure the way it was done in cats: the spindle nerves are cut, and a shock that fires all the quadriceps Ia fibers but no motor axon sends one volley.
 - **Sensory axons have more persistent sodium** than motor axons (2.5×), which gives them the lower thresholds to a shock that the H-reflex test relies on. Real Ia axons do have lower thresholds; how much of it is persistent sodium is an assumption.
 - **Every action is a fresh trial.** The cells are rebuilt from the seed and settle for 60 ms at rest before each tap, tack or shock. Trials differ only in their random stream: transmitter release, background noise and the phases of the resting spindle discharge.
 - **One joint per leg.** Only the knee and its two muscle groups (quadriceps and hamstrings) are modelled. There is no hip or ankle and no balance: the seated lower leg is a pendulum, and the standing knee is held straight by the weight line until it bends. The crossed extensor reflex shows as the other quadriceps firing, not as a shift of weight.

@@ -157,7 +157,7 @@ const CHAPTERS = [
       const d = m ? dip(m.a, num(m, 'arrive.L.IaQ')) : null;
       const here = d && d.depth > 0.2 ? `<p>In this run trace A dipped by <b>${d.depth.toFixed(1)} mV</b>, lowest at ${fmt(d.at)}, while the quadriceps motor neuron on trace B was pushed up to fire. ` : '<p>';
       return `${here}The Ia interneurons fired at ${at(m, 'fire.L.IaINQ')}, after the Ia volley arrived at ${at(m, 'arrive.L.IaQ')}. This path has two synapses (Ia fiber, interneuron, motor neuron), so the inhibition comes about a millisecond after the excitation.</p>
-<p>A single trace is noisy: transmitter release is random, and the hamstrings' own spindle fibers keep adding EPSPs. The Validation tab measures it the way it was measured in cats: a weak shock fires all the quadriceps Ia fibers at once, the hamstring spindle fibers are kept quiet, and twelve trials are combined. It finds an IPSP ${v('ipsp-size')} mV deep that starts ${v('ipsp-delay', 2)} ms after the EPSP; in cats the delay is about 0.8 to 1 ms. After a tap the Ia spikes arrive spread over a few milliseconds, so in a run like this one the inhibition can start later.</p>`;
+<p>A single trace is noisy: transmitter release is random, and the hamstrings' own spindle fibers keep adding EPSPs. The Validation tab measures it the way it was measured in cats: the spindle nerves are cut so that no resting spikes get in the way, a weak shock fires all the quadriceps Ia fibers at once, and twelve trials are combined. It finds an IPSP ${v('ipsp-size')} mV deep that starts ${v('ipsp-delay', 2)} ms after the EPSP; in cats the delay is about 0.8 to 1 ms. After a tap the Ia spikes arrive spread over a few milliseconds, so in a run like this one the inhibition can start later.</p>`;
     },
   },
   {

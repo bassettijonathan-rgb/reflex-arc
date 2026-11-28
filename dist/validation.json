@@ -156,10 +156,10 @@
         2
       ],
       "unit": "ms later",
-      "source": "Disynaptic Ia inhibition starts about 0.8–1 ms after the monosynaptic EPSP (Eccles et al. 1956). Measured as there: a shock that fires the quadriceps Ia fibers but no motor axon, 12 trials.",
+      "source": "Disynaptic Ia inhibition starts about 0.8–1 ms after the monosynaptic EPSP (Eccles et al. 1956). Measured as there: spindle nerves cut, a shock that fires the quadriceps Ia fibers but no motor axon, 12 trials.",
       "digits": 2,
       "bool": false,
-      "value": 1.18,
+      "value": 1.23,
       "pass": true
     },
     {
@@ -175,7 +175,7 @@
       "source": "Disynaptic reciprocal IPSPs in motor neurons: about 1–4 mV.",
       "digits": 2,
       "bool": false,
-      "value": 1.19424,
+      "value": 1.14582,
       "pass": true
     },
     {
@@ -191,7 +191,7 @@
       "source": "Strychnine blocks the glycine receptors of Ia inhibitory interneuron synapses.",
       "digits": 2,
       "bool": false,
-      "value": 0.0457094,
+      "value": 0.0714113,
       "pass": true
     },
     {

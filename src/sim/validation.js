@@ -127,7 +127,7 @@ const GROUPS = [
         name: 'The antagonist IPSP comes one synapse after the EPSP',
         target: [0.5, 2.0],
         unit: 'ms later',
-        source: 'Disynaptic Ia inhibition starts about 0.8–1 ms after the monosynaptic EPSP (Eccles et al. 1956). Measured as there: a shock that fires the quadriceps Ia fibers but no motor axon, 12 trials.',
+        source: 'Disynaptic Ia inhibition starts about 0.8–1 ms after the monosynaptic EPSP (Eccles et al. 1956). Measured as there: spindle nerves cut, a shock that fires the quadriceps Ia fibers but no motor axon, 12 trials.',
         value: (r) => r.normal.ipspDelay,
         digits: 2,
       },
