@@ -1,0 +1,122 @@
+<title>Reflex Arc</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Tap a tendon or step on a tack, then follow every spike from the sense organ through the spinal cord to the muscle, a thousand times slower than life.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;112,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/*__CSS__*/
+</style>
+
+<div class="app" id="app">
+  <header class="masthead">
+    <div class="brand">
+      <h1>Reflex Arc</h1>
+      <p>Tap a tendon or step on a tack, then follow every spike from the sense organ through the spinal cord to the muscle, a thousand times slower than life.</p>
+    </div>
+    <p class="specimen" aria-hidden="true">L2–S1 · 318 neurons · 190 nerve fibers · step 0.01 ms</p>
+  </header>
+
+  <div class="bar" id="bar">
+    <div class="seg" role="group" aria-label="Scene" id="scenes">
+      <button type="button" class="seg-btn" data-scene="knee" aria-pressed="true">Knee jerk</button>
+      <button type="button" class="seg-btn" data-scene="tack" aria-pressed="false">Stepping on a tack</button>
+    </div>
+    <div class="act" id="act-knee">
+      <button type="button" class="btn primary" id="tap">Tap the tendon</button>
+      <label class="strength" title="How hard the hammer hits">
+        <span>Strength</span>
+        <select id="strength">
+          <option value="1">1 · gentle</option>
+          <option value="2">2</option>
+          <option value="3" selected>3 · normal</option>
+          <option value="4">4</option>
+          <option value="5">5 · hard</option>
+        </select>
+      </label>
+    </div>
+    <div class="act" id="act-tack" hidden>
+      <button type="button" class="btn primary" id="tack">Step on the tack</button>
+    </div>
+    <div class="transport">
+      <button type="button" class="icon-btn" id="play" aria-label="Pause" title="Pause"></button>
+      <button type="button" class="icon-btn" id="replay" aria-label="Replay this trial" title="Replay this trial (the very same run)" disabled></button>
+      <label class="speed" title="How much slower than real life">
+        <span class="sr">Speed</span>
+        <select id="speed">
+          <option value="auto" selected>Auto speed</option>
+          <option value="1000">1000× slower</option>
+          <option value="300">300× slower</option>
+          <option value="100">100× slower</option>
+          <option value="30">30× slower</option>
+          <option value="10">10× slower</option>
+          <option value="0">As fast as it can</option>
+        </select>
+      </label>
+    </div>
+    <div class="clock" aria-live="off">
+      <span class="clock-t" id="clock-t">resting</span>
+      <span class="clock-sub" id="clock-sub">waiting for you</span>
+    </div>
+  </div>
+
+  <div class="cols">
+    <main class="main-col">
+      <section class="stage-wrap" aria-label="The spinal cord, the nerves and both legs">
+        <div class="error" id="error" role="alert" hidden></div>
+        <canvas id="stage" role="img" aria-label="Cross-section of the lumbar spinal cord between the left and right leg. Each dot is a neuron that glows with its voltage; spikes run along the nerves as moving dots."></canvas>
+        <div class="tip" id="tip" hidden></div>
+        <div class="busy" id="busy" hidden>Getting the nerves ready…</div>
+      </section>
+      <ul class="legend" id="legend" aria-label="Colors">
+        <li><i class="dot sens"></i>Sensory fiber</li>
+        <li><i class="dot exc"></i>Excitatory interneuron</li>
+        <li><i class="dot inh"></i>Inhibitory interneuron</li>
+        <li><i class="dot mn"></i>Motor neuron</li>
+        <li><i class="dot tract"></i>Tract cell to the brain</li>
+        <li class="hint">Tap any cell to put it on the oscilloscope.</li>
+      </ul>
+
+      <section class="story" aria-label="What is happening">
+        <p class="narrator" id="narrator" aria-live="polite">The cord is at rest. Background synapses keep every neuron flickering just below threshold.</p>
+        <ol class="timeline" id="timeline"></ol>
+      </section>
+
+      <section class="scope-wrap" aria-label="Oscilloscope">
+        <div class="scope-head">
+          <h2>Oscilloscope</h2>
+          <div class="chips" id="timebase" role="group" aria-label="Time window">
+            <button type="button" class="chip" data-tb="auto" aria-pressed="true">Auto</button>
+            <button type="button" class="chip" data-tb="10" aria-pressed="false">10 ms</button>
+            <button type="button" class="chip" data-tb="20" aria-pressed="false">20 ms</button>
+            <button type="button" class="chip" data-tb="50" aria-pressed="false">50 ms</button>
+            <button type="button" class="chip" data-tb="500" aria-pressed="false">0.5 s</button>
+            <button type="button" class="chip" data-tb="2000" aria-pressed="false">2 s</button>
+          </div>
+          <button type="button" class="chip" id="zoom" aria-pressed="false" title="Show small voltage changes (EPSPs and IPSPs); spikes go off the top">Zoom mV</button>
+        </div>
+        <canvas id="scope" role="img" aria-label="Voltage of two chosen cells, electrical activity of the muscles and the knee angle, against time since the last tap or shock"></canvas>
+      </section>
+    </main>
+
+    <aside class="side" id="side">
+      <nav class="tabs" id="tabs" role="tablist" aria-label="Sections">
+        <button type="button" role="tab" data-tab="learn" aria-selected="true">Learn</button>
+        <button type="button" role="tab" data-tab="lab" aria-selected="false">Lab</button>
+        <button type="button" role="tab" data-tab="check" aria-selected="false">Validation</button>
+        <button type="button" role="tab" data-tab="words" aria-selected="false">Glossary</button>
+      </nav>
+      <section class="panel" data-panel="learn" id="panel-learn" role="tabpanel"></section>
+      <section class="panel" data-panel="lab" id="panel-lab" role="tabpanel" hidden></section>
+      <section class="panel" data-panel="check" id="panel-check" role="tabpanel" hidden></section>
+      <section class="panel" data-panel="words" id="panel-words" role="tabpanel" hidden></section>
+    </aside>
+  </div>
+  <footer class="foot">
+    <p>Hodgkin–Huxley type neurons, MRG myelinated axons and binomial transmitter release, computed in your browser. Same trial, same run: the replay button repeats a trial exactly.</p>
+  </footer>
+</div>
+
+<script>
+/*__JS__*/
+</script>

@@ -1,0 +1,454 @@
+{
+  "passed": 28,
+  "total": 28,
+  "checks": [
+    {
+      "group": "speeds",
+      "groupTitle": "Conduction speeds",
+      "id": "cv-ia",
+      "name": "Ia fibers from muscle spindles conduct fast",
+      "target": [
+        50,
+        80
+      ],
+      "unit": "m/s",
+      "source": "Large group I afferents of human leg nerves: roughly 50–75 m/s.",
+      "digits": 1,
+      "bool": false,
+      "value": 71.8367,
+      "pass": true
+    },
+    {
+      "group": "speeds",
+      "groupTitle": "Conduction speeds",
+      "id": "cv-motor",
+      "name": "Motor axons conduct a little slower than Ia fibers",
+      "target": [
+        40,
+        65
+      ],
+      "unit": "m/s",
+      "source": "Motor nerve conduction in the human leg: about 40–60 m/s.",
+      "digits": 1,
+      "bool": false,
+      "value": 49.9461,
+      "pass": true
+    },
+    {
+      "group": "speeds",
+      "groupTitle": "Conduction speeds",
+      "id": "cv-ad",
+      "name": "A-delta pain fibers (thin, myelinated)",
+      "target": [
+        5,
+        30
+      ],
+      "unit": "m/s",
+      "source": "A-delta fibers: about 5–30 m/s.",
+      "digits": 1,
+      "bool": false,
+      "value": 11.8447,
+      "pass": true
+    },
+    {
+      "group": "speeds",
+      "groupTitle": "Conduction speeds",
+      "id": "cv-c",
+      "name": "C pain fibers (no myelin) crawl",
+      "target": [
+        0.5,
+        2
+      ],
+      "unit": "m/s",
+      "source": "Unmyelinated C fibers: about 0.5–2 m/s.",
+      "digits": 1,
+      "bool": false,
+      "value": 0.82689,
+      "pass": true
+    },
+    {
+      "group": "speeds",
+      "groupTitle": "Conduction speeds",
+      "id": "cv-cold",
+      "name": "Cooling the leg slows conduction",
+      "target": [
+        1.2,
+        2.6
+      ],
+      "unit": "m/s per °C",
+      "source": "Clinical rule of thumb for fast fibers: about 1.5–2.5 m/s slower per °C of cooling.",
+      "digits": 1,
+      "bool": false,
+      "value": 1.99799,
+      "pass": true
+    },
+    {
+      "group": "knee",
+      "groupTitle": "Knee jerk",
+      "id": "syn-delay",
+      "name": "Synaptic delay in the cord",
+      "target": [
+        0.3,
+        1
+      ],
+      "unit": "ms",
+      "source": "Fast central synapses: about 0.5 ms from the spike reaching the terminal to the transmitter acting (Eccles).",
+      "digits": 2,
+      "bool": false,
+      "value": 0.506856,
+      "pass": true
+    },
+    {
+      "group": "knee",
+      "groupTitle": "Knee jerk",
+      "id": "knee-latency",
+      "name": "Tap to quadriceps EMG",
+      "target": [
+        16,
+        24
+      ],
+      "unit": "ms",
+      "source": "Patellar reflex latency in adults: about 18–23 ms, longer in tall people.",
+      "digits": 1,
+      "bool": false,
+      "value": 21.43,
+      "pass": true
+    },
+    {
+      "group": "knee",
+      "groupTitle": "Knee jerk",
+      "id": "knee-kick",
+      "name": "The leg kicks visibly",
+      "target": [
+        2,
+        25
+      ],
+      "unit": "° of extension",
+      "source": "A normal knee jerk swings the lower leg forward by a few to about twenty degrees.",
+      "digits": 1,
+      "bool": false,
+      "value": 5.9595,
+      "pass": true
+    },
+    {
+      "group": "knee",
+      "groupTitle": "Knee jerk",
+      "id": "size",
+      "name": "Size principle: a weak tap fires the smallest motor neurons",
+      "target": [
+        0.75,
+        1
+      ],
+      "unit": "share among the smallest",
+      "source": "Henneman (1957): motor neurons are recruited from small to large.",
+      "digits": 2,
+      "bool": false,
+      "value": 1,
+      "pass": true
+    },
+    {
+      "group": "recip",
+      "groupTitle": "Reciprocal inhibition",
+      "id": "ipsp-delay",
+      "name": "The antagonist IPSP comes one synapse after the EPSP",
+      "target": [
+        0.5,
+        2
+      ],
+      "unit": "ms later",
+      "source": "Disynaptic Ia inhibition starts about 0.8–1 ms after the monosynaptic EPSP (Eccles et al. 1956). Measured as there: spindle nerves cut, a shock that fires the quadriceps Ia fibers but no motor axon, 12 trials.",
+      "digits": 2,
+      "bool": false,
+      "value": 1.23,
+      "pass": true
+    },
+    {
+      "group": "recip",
+      "groupTitle": "Reciprocal inhibition",
+      "id": "ipsp-size",
+      "name": "The IPSP is a few millivolts",
+      "target": [
+        0.5,
+        5
+      ],
+      "unit": "mV",
+      "source": "Disynaptic reciprocal IPSPs in motor neurons: about 1–4 mV.",
+      "digits": 2,
+      "bool": false,
+      "value": 1.14582,
+      "pass": true
+    },
+    {
+      "group": "recip",
+      "groupTitle": "Reciprocal inhibition",
+      "id": "strychnine-ipsp",
+      "name": "Strychnine (glycine blocked) abolishes the IPSP",
+      "target": [
+        -1,
+        0.3
+      ],
+      "unit": "of the normal IPSP",
+      "source": "Strychnine blocks the glycine receptors of Ia inhibitory interneuron synapses.",
+      "digits": 2,
+      "bool": false,
+      "value": 0.0714113,
+      "pass": true
+    },
+    {
+      "group": "hm",
+      "groupTitle": "H-reflex and M-wave",
+      "id": "h-first",
+      "name": "Weak shocks give an H-reflex before any M-wave",
+      "target": [
+        1,
+        1
+      ],
+      "unit": "",
+      "source": "With 1 ms pulses the H-reflex appears at weaker shocks than the M-wave (Ia fibers have lower thresholds).",
+      "digits": 1,
+      "bool": true,
+      "value": 1,
+      "pass": true
+    },
+    {
+      "group": "hm",
+      "groupTitle": "H-reflex and M-wave",
+      "id": "h-gone",
+      "name": "Strong shocks make the H-reflex vanish (collision)",
+      "target": [
+        0,
+        0.2
+      ],
+      "unit": "of the largest H",
+      "source": "At supramaximal strength the antidromic motor spikes collide with the reflex spikes: only the M-wave (and F-waves) remain.",
+      "digits": 2,
+      "bool": false,
+      "value": 0.044701,
+      "pass": true
+    },
+    {
+      "group": "hm",
+      "groupTitle": "H-reflex and M-wave",
+      "id": "h-ratio",
+      "name": "The largest H is a fraction of the largest M",
+      "target": [
+        0.05,
+        0.6
+      ],
+      "unit": "Hmax / Mmax",
+      "source": "In healthy people Hmax is usually 5–60% of Mmax, smaller in the quadriceps than in the calf.",
+      "digits": 2,
+      "bool": false,
+      "value": 0.148244,
+      "pass": true
+    },
+    {
+      "group": "hm",
+      "groupTitle": "H-reflex and M-wave",
+      "id": "m-latency",
+      "name": "M-wave latency from the groin",
+      "target": [
+        3,
+        7
+      ],
+      "unit": "ms",
+      "source": "Femoral nerve stimulated below the inguinal ligament, recorded on the quadriceps: about 4–6 ms.",
+      "digits": 2,
+      "bool": false,
+      "value": 3.92,
+      "pass": true
+    },
+    {
+      "group": "hm",
+      "groupTitle": "H-reflex and M-wave",
+      "id": "h-latency",
+      "name": "H-reflex latency",
+      "target": [
+        13,
+        22
+      ],
+      "unit": "ms",
+      "source": "Quadriceps H-reflex after femoral nerve stimulation: about 15–20 ms.",
+      "digits": 2,
+      "bool": false,
+      "value": 17.12,
+      "pass": true
+    },
+    {
+      "group": "hm",
+      "groupTitle": "H-reflex and M-wave",
+      "id": "renshaw",
+      "name": "Renshaw cells fire a high-frequency burst",
+      "target": [
+        500,
+        1600
+      ],
+      "unit": "Hz at the peak",
+      "source": "After an antidromic volley Renshaw cells fire bursts that start at up to about 1,500 Hz (Eccles et al. 1954).",
+      "digits": 0,
+      "bool": false,
+      "value": 1333.33,
+      "pass": true
+    },
+    {
+      "group": "tack",
+      "groupTitle": "Stepping on a tack",
+      "id": "withdrawal",
+      "name": "Tack to hamstring EMG (withdrawal reflex)",
+      "target": [
+        85,
+        150
+      ],
+      "unit": "ms",
+      "source": "Nociceptive withdrawal reflex of the hamstrings: about 90–130 ms for a stimulus at the foot.",
+      "digits": 0,
+      "bool": false,
+      "value": 123.45,
+      "pass": true
+    },
+    {
+      "group": "tack",
+      "groupTitle": "Stepping on a tack",
+      "id": "reflex-first",
+      "name": "The foot moves before the pain is felt",
+      "target": [
+        5,
+        400
+      ],
+      "unit": "ms earlier",
+      "source": "Withdrawal is spinal: it does not wait for the brain.",
+      "digits": 0,
+      "bool": false,
+      "value": 36.04,
+      "pass": true
+    },
+    {
+      "group": "tack",
+      "groupTitle": "Stepping on a tack",
+      "id": "crossed",
+      "name": "The other leg stiffens (crossed extensor)",
+      "target": [
+        0,
+        60
+      ],
+      "unit": "ms after the flexor",
+      "source": "The opposite quadriceps contracts shortly after the withdrawing leg flexes, to carry the weight.",
+      "digits": 0,
+      "bool": false,
+      "value": 14.22,
+      "pass": true
+    },
+    {
+      "group": "tack",
+      "groupTitle": "Stepping on a tack",
+      "id": "second-pain",
+      "name": "Second (burning) pain comes later",
+      "target": [
+        0.7,
+        1.6
+      ],
+      "unit": "s after the first",
+      "source": "For a stimulus on the foot, second pain follows first pain by about one second (C fibers, ~1 m/s).",
+      "digits": 2,
+      "bool": false,
+      "value": 1.29541,
+      "pass": true
+    },
+    {
+      "group": "tack",
+      "groupTitle": "Stepping on a tack",
+      "id": "strychnine-cocontraction",
+      "name": "Strychnine turns withdrawal into co-contraction",
+      "target": [
+        2,
+        100
+      ],
+      "unit": "× normal quadriceps firing",
+      "source": "Without glycine the extensor is no longer silenced: limbs stiffen, as in strychnine poisoning.",
+      "digits": 1,
+      "bool": false,
+      "value": 3.125,
+      "pass": true
+    },
+    {
+      "group": "lab",
+      "groupTitle": "Disease and manoeuvres",
+      "id": "jendrassik",
+      "name": "Jendrassik manoeuvre enlarges the knee jerk",
+      "target": [
+        1.2,
+        5
+      ],
+      "unit": "× motor neurons firing",
+      "source": "Pulling the hooked fingers apart reinforces tendon reflexes (less presynaptic inhibition, more fusimotor drive).",
+      "digits": 2,
+      "bool": false,
+      "value": 1.63636,
+      "pass": true
+    },
+    {
+      "group": "lab",
+      "groupTitle": "Disease and manoeuvres",
+      "id": "sci",
+      "name": "Spinal cord injury: hyperreflexia",
+      "target": [
+        1.25,
+        20
+      ],
+      "unit": "× motor neurons firing",
+      "source": "Below a chronic cord lesion tendon reflexes become brisk (lost descending inhibition, stronger PICs).",
+      "digits": 2,
+      "bool": false,
+      "value": 1.54545,
+      "pass": true
+    },
+    {
+      "group": "lab",
+      "groupTitle": "Disease and manoeuvres",
+      "id": "root-cut",
+      "name": "Cutting the dorsal roots abolishes the reflex",
+      "target": [
+        0,
+        0
+      ],
+      "unit": "motor neuron spikes",
+      "source": "Sherrington (1898): no sensory input, no reflex.",
+      "digits": 0,
+      "bool": false,
+      "value": 0,
+      "pass": true
+    },
+    {
+      "group": "lab",
+      "groupTitle": "Disease and manoeuvres",
+      "id": "gbs-slow",
+      "name": "Losing myelin delays the reflex",
+      "target": [
+        2,
+        20
+      ],
+      "unit": "ms later (35% myelin)",
+      "source": "Demyelinating neuropathy (Guillain–Barré) slows conduction and disperses volleys.",
+      "digits": 1,
+      "bool": false,
+      "value": 2.85,
+      "pass": true
+    },
+    {
+      "group": "lab",
+      "groupTitle": "Disease and manoeuvres",
+      "id": "gbs-weak",
+      "name": "…and weakens it until it is almost gone",
+      "target": [
+        0,
+        0.4
+      ],
+      "unit": "of the normal kick (15% myelin)",
+      "source": "Lost or reduced tendon reflexes are an early sign of Guillain–Barré syndrome.",
+      "digits": 2,
+      "bool": false,
+      "value": 0.304527,
+      "pass": true
+    }
+  ]
+}
